@@ -80,24 +80,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setSigningIn(true);
     setError(null);
     try {
-      // Use the resolver explicitly if needed, though it's set in initializeAuth
       await signInWithPopup(auth, googleProvider);
     } catch (error: any) {
+      console.error('Sign in error:', error);
       if (error.code === 'auth/popup-closed-by-user') {
-        console.log('Sign in popup closed by user');
-      } else if (error.code === 'auth/cancelled-popup-request') {
-        console.log('Sign in request cancelled (already pending)');
-      } else if (error.code === 'auth/network-request-failed' || error.code === 'auth/internal-error') {
-        setError('Sign-in error: The browser blocked the authentication request. This can happen due to strict privacy settings or browser extensions. Please check your settings and try again.');
-      } else if (error.message?.includes('Pending promise')) {
-        setError('Sign-in error: A previous sign-in attempt is still pending. Please refresh the page and try again.');
+        setError('Sign-in was cancelled.');
+      } else if (error.code === 'auth/network-request-failed' || error.code === 'auth/web-storage-unsupported') {
+        setError('Sign-in blocked by browser. Please check your settings or try again.');
       } else {
-        setError(error.message || 'An unexpected error occurred during sign in.');
-        console.error('Sign in error:', error);
+        setError(error.message || 'An error occurred during sign in.');
       }
     } finally {
-      // Add a small delay before allowing another sign-in attempt to avoid race conditions
-      setTimeout(() => setSigningIn(false), 500);
+      setSigningIn(false);
     }
   };
 

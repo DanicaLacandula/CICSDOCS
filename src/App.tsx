@@ -40,7 +40,7 @@ function AppContent() {
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-emerald-200 border-t-emerald-600 rounded-full animate-spin" />
+        <div className="w-12 h-12 border-4 border-blue-200 border-t-blue-700 rounded-full animate-spin" />
       </div>
     );
   }
@@ -50,7 +50,7 @@ function AppContent() {
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
         <div className="max-w-md w-full bg-white p-10 rounded-[2.5rem] shadow-2xl shadow-slate-200 border border-slate-100 text-center space-y-8">
           <div className="space-y-4">
-            <div className="w-20 h-20 bg-emerald-600 rounded-3xl flex items-center justify-center text-white font-black text-4xl mx-auto shadow-xl shadow-emerald-200 rotate-3">
+            <div className="w-20 h-20 bg-blue-800 rounded-3xl flex items-center justify-center text-white font-black text-4xl mx-auto shadow-xl shadow-blue-200 rotate-3">
               C
             </div>
             <div className="space-y-2">
@@ -71,7 +71,7 @@ function AppContent() {
           <div className="p-6 bg-slate-50 rounded-3xl border border-slate-100 space-y-4">
             <div className="flex items-center gap-3 text-left">
               <div className="p-2 bg-white rounded-xl shadow-sm">
-                <ShieldCheck className="w-5 h-5 text-emerald-600" />
+                <ShieldCheck className="w-5 h-5 text-blue-700" />
               </div>
               <div>
                 <p className="text-sm font-bold text-slate-900">Secure Access</p>
@@ -83,7 +83,7 @@ function AppContent() {
           <button
             onClick={signIn}
             disabled={signingIn}
-            className="w-full bg-slate-900 text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-3 hover:bg-emerald-600 transition-all shadow-lg hover:shadow-emerald-200 disabled:opacity-70 disabled:cursor-not-allowed"
+            className="w-full bg-slate-900 text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-3 hover:bg-blue-700 transition-all shadow-lg hover:shadow-blue-200 disabled:opacity-70 disabled:cursor-not-allowed"
           >
             {signingIn ? (
               <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />

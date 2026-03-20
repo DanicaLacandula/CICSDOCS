@@ -66,9 +66,9 @@ export default function AdminStats() {
   };
 
   const stats = [
-    { label: 'Total Logins', value: loginLogs.length, icon: Users, color: 'bg-blue-500' },
-    { label: 'Total Downloads', value: downloadLogs.length, icon: Download, color: 'bg-emerald-500' },
-    { label: 'Recent Activity', value: loginLogs.filter(l => isWithinInterval(new Date(l.timestamp), { start: subDays(new Date(), 1), end: new Date() })).length, icon: Calendar, color: 'bg-amber-500' },
+    { label: 'Total Logins', value: loginLogs.length, icon: Users, color: 'bg-blue-800' },
+    { label: 'Total Downloads', value: downloadLogs.length, icon: Download, color: 'bg-amber-500' },
+    { label: 'Recent Activity', value: loginLogs.filter(l => isWithinInterval(new Date(l.timestamp), { start: subDays(new Date(), 1), end: new Date() })).length, icon: Calendar, color: 'bg-slate-700' },
   ];
 
   return (
@@ -100,7 +100,7 @@ export default function AdminStats() {
               <div className={`p-3 rounded-2xl text-white ${stat.color}`}>
                 <stat.icon className="w-6 h-6" />
               </div>
-              <div className="flex items-center gap-1 text-emerald-600 text-sm font-bold">
+              <div className="flex items-center gap-1 text-blue-700 text-sm font-bold">
                 <ArrowUpRight className="w-4 h-4" />
                 12%
               </div>
@@ -140,7 +140,7 @@ export default function AdminStats() {
 
         <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
           <h3 className="text-lg font-bold text-slate-900 mb-8 flex items-center gap-2">
-            <Download className="w-5 h-5 text-emerald-500" />
+            <Download className="w-5 h-5 text-amber-500" />
             Document Downloads
           </h3>
           <div className="h-80 w-full">
@@ -153,7 +153,7 @@ export default function AdminStats() {
                   cursor={{fill: '#f8fafc'}}
                   contentStyle={{borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)'}}
                 />
-                <Bar dataKey="downloads" fill="#10b981" radius={[6, 6, 0, 0]} barSize={32} />
+                <Bar dataKey="downloads" fill="#f59e0b" radius={[6, 6, 0, 0]} barSize={32} />
               </BarChart>
             </ResponsiveContainer>
           </div>

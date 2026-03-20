@@ -28,7 +28,7 @@ export default function Layout({ children, activeTab, onTabChange }: LayoutProps
       <header className="bg-white border-b border-slate-200 sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">
+            <div className="w-10 h-10 bg-blue-800 rounded-xl flex items-center justify-center text-white font-bold text-xl">
               C
             </div>
             <div>
@@ -41,14 +41,14 @@ export default function Layout({ children, activeTab, onTabChange }: LayoutProps
             {isAdminEmail && (
               <button
                 onClick={() => switchRole(profile?.role === 'admin' ? 'student' : 'admin')}
-                className="flex items-center gap-2 px-2 sm:px-3 py-1.5 bg-slate-900 text-white rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider hover:bg-emerald-600 transition-colors"
+                className="flex items-center gap-2 px-2 sm:px-3 py-1.5 bg-slate-900 text-white rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider hover:bg-blue-700 transition-colors"
               >
                 <span className="hidden xs:inline">Switch to </span>
                 {profile?.role === 'admin' ? 'Student' : 'Admin'}
               </button>
             )}
             <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-slate-100 rounded-full border border-slate-200">
-              <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
+              <div className="w-2 h-2 bg-amber-500 rounded-full animate-pulse" />
               <span className="text-xs font-medium text-slate-600">{profile?.displayName}</span>
               <span className="text-[10px] uppercase tracking-wider font-bold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">
                 {profile?.role}
@@ -74,8 +74,8 @@ export default function Layout({ children, activeTab, onTabChange }: LayoutProps
               className={cn(
                 "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all",
                 activeTab === item.id 
-                  ? "bg-emerald-600 text-white shadow-lg shadow-emerald-200" 
-                  : "text-slate-600 hover:bg-white hover:text-emerald-600 hover:shadow-sm"
+                  ? "bg-blue-800 text-white shadow-lg shadow-blue-200" 
+                  : "text-slate-600 hover:bg-white hover:text-blue-800 hover:shadow-sm"
               )}
             >
               <item.icon className="w-5 h-5" />

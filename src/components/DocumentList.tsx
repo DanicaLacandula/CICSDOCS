@@ -74,7 +74,7 @@ export default function DocumentList() {
           <input
             type="text"
             placeholder="Search documents..."
-            className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-sm"
+            className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-700 transition-all shadow-sm"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -92,10 +92,10 @@ export default function DocumentList() {
           {filteredDocs.map((doc) => (
             <div 
               key={doc.id} 
-              className="group bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:border-emerald-100 transition-all flex flex-col"
+              className="group bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:border-blue-100 transition-all flex flex-col"
             >
               <div className="flex items-start justify-between mb-4">
-                <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                <div className="p-3 bg-blue-50 text-blue-700 rounded-xl group-hover:bg-blue-800 group-hover:text-white transition-colors">
                   <FileText className="w-6 h-6" />
                 </div>
                 <div className="flex items-center gap-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
@@ -115,7 +115,7 @@ export default function DocumentList() {
                 </span>
                 <button
                   onClick={() => handleDownload(doc)}
-                  className="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg text-sm font-medium hover:bg-emerald-600 transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg text-sm font-medium hover:bg-blue-800 transition-colors"
                 >
                   <Download className="w-4 h-4" />
                   Download

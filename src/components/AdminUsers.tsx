@@ -49,7 +49,7 @@ export default function AdminUsers() {
           <input
             type="text"
             placeholder="Search students..."
-            className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-sm"
+            className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-700 transition-all shadow-sm"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -86,7 +86,7 @@ export default function AdminUsers() {
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2 text-sm text-slate-600">
-                      <GraduationCap className="w-4 h-4 text-emerald-500" />
+                      <GraduationCap className="w-4 h-4 text-blue-700" />
                       {user.program || 'Not set'}
                     </div>
                   </td>
@@ -95,7 +95,7 @@ export default function AdminUsers() {
                       "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider",
                       user.isBlocked 
                         ? "bg-red-100 text-red-700" 
-                        : "bg-emerald-100 text-emerald-700"
+                        : "bg-blue-100 text-blue-800"
                     )}>
                       {user.isBlocked ? <ShieldAlert className="w-3 h-3" /> : <ShieldCheck className="w-3 h-3" />}
                       {user.isBlocked ? 'Blocked' : 'Active'}
@@ -107,7 +107,7 @@ export default function AdminUsers() {
                       className={cn(
                         "px-4 py-2 rounded-lg text-xs font-bold transition-all",
                         user.isBlocked
-                          ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                          ? "bg-blue-800 text-white hover:bg-blue-700"
                           : "bg-red-50 text-red-600 hover:bg-red-600 hover:text-white"
                       )}
                     >

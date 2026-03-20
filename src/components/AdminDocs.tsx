@@ -87,7 +87,7 @@ export default function AdminDocs() {
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="flex items-center gap-2 px-6 py-3 bg-emerald-600 text-white rounded-2xl font-bold hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-200"
+          className="flex items-center gap-2 px-6 py-3 bg-blue-800 text-white rounded-2xl font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-200"
         >
           {showForm ? <X className="w-5 h-5" /> : <Upload className="w-5 h-5" />}
           {showForm ? 'Cancel' : 'Upload New'}
@@ -95,7 +95,7 @@ export default function AdminDocs() {
       </div>
 
       {showForm && (
-        <div className="bg-white p-8 rounded-3xl border border-emerald-100 shadow-xl animate-in fade-in slide-in-from-top-4 duration-300">
+        <div className="bg-white p-8 rounded-3xl border border-blue-100 shadow-xl animate-in fade-in slide-in-from-top-4 duration-300">
           <form onSubmit={handleUpload} className="space-y-6 max-w-2xl mx-auto">
             <div className="space-y-4">
               <div>
@@ -104,7 +104,7 @@ export default function AdminDocs() {
                   required
                   type="text"
                   placeholder="e.g., CS101 Syllabus 2024"
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-700 transition-all"
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                 />
@@ -114,7 +114,7 @@ export default function AdminDocs() {
                 <textarea
                   rows={3}
                   placeholder="Provide a brief description of the document..."
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-700 transition-all"
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 />
@@ -130,17 +130,17 @@ export default function AdminDocs() {
                     onChange={(e) => setFile(e.target.files?.[0] || null)}
                   />
                   <div className={`w-full py-8 border-2 border-dashed rounded-2xl flex flex-col items-center justify-center transition-all ${
-                    file ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 group-hover:border-emerald-300'
+                    file ? 'border-blue-500 bg-blue-50' : 'border-slate-200 group-hover:border-blue-300'
                   }`}>
                     {file ? (
                       <>
-                        <FileText className="w-10 h-10 text-emerald-600 mb-2" />
-                        <span className="text-sm font-bold text-emerald-700">{file.name}</span>
-                        <span className="text-xs text-emerald-500">{(file.size / 1024).toFixed(2)} KB</span>
+                        <FileText className="w-10 h-10 text-blue-700 mb-2" />
+                        <span className="text-sm font-bold text-blue-800">{file.name}</span>
+                        <span className="text-xs text-blue-500">{(file.size / 1024).toFixed(2)} KB</span>
                       </>
                     ) : (
                       <>
-                        <Upload className="w-10 h-10 text-slate-300 mb-2 group-hover:text-emerald-400 transition-colors" />
+                        <Upload className="w-10 h-10 text-slate-300 mb-2 group-hover:text-blue-400 transition-colors" />
                         <span className="text-sm font-medium text-slate-500">Click or drag PDF to upload</span>
                         <span className="text-[10px] text-slate-400 mt-1 uppercase font-bold">Max size: 700KB</span>
                       </>
@@ -158,7 +158,7 @@ export default function AdminDocs() {
             )}
 
             {success && (
-              <div className="p-4 bg-emerald-50 text-emerald-600 rounded-xl flex items-center gap-3 text-sm font-medium">
+              <div className="p-4 bg-blue-50 text-blue-700 rounded-xl flex items-center gap-3 text-sm font-medium">
                 <CheckCircle2 className="w-5 h-5" />
                 {success}
               </div>
@@ -167,7 +167,7 @@ export default function AdminDocs() {
             <button
               type="submit"
               disabled={isUploading || !file}
-              className="w-full bg-slate-900 text-white py-4 rounded-2xl font-bold hover:bg-emerald-600 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+              className="w-full bg-slate-900 text-white py-4 rounded-2xl font-bold hover:bg-blue-800 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
             >
               {isUploading ? (
                 <>

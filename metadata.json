@@ -1,0 +1,5 @@
+{
+  "name": "CICS Docs",
+  "description": "A document management system for CICS students and faculty at NEU, featuring secure Google authentication and administrative monitoring.",
+  "requestFramePermissions": []
+}

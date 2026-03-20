@@ -50,8 +50,13 @@ export default function DocumentList() {
         downloadCount: increment(1)
       });
 
-      // Open file in new tab (simulating download)
-      window.open(docData.fileUrl, '_blank');
+      // Download the file
+      const link = document.createElement('a');
+      link.href = docData.fileUrl;
+      link.download = docData.fileName || 'document.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     } catch (error) {
       console.error('Error logging download:', error);
     }

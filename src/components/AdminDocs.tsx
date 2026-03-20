@@ -23,7 +23,7 @@ export default function AdminDocs() {
     // Base64 encoding adds ~33% overhead, so we limit file to ~700KB.
     const MAX_FILE_SIZE = 700 * 1024; 
     if (file.size > MAX_FILE_SIZE) {
-      setError('File is too large for the free "No-Storage" mode. Please keep files under 700KB or use a Google Drive link.');
+      setError('File is too large for the free "No-Storage" mode. Please keep files under 700KB.');
       return;
     }
 
